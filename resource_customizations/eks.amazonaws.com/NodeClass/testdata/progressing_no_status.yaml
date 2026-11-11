@@ -1,0 +1,13 @@
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+  name: default
+  generation: 1
+spec:
+  role: KarpenterNodeRole-example
+  subnetSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: example
+  securityGroupSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: example

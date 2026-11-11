@@ -1,0 +1,17 @@
+tests:
+  - healthStatus:
+      status: Healthy
+      message: 'NodeClass is ready'
+    inputPath: testdata/healthy.yaml
+  - healthStatus:
+      status: Degraded
+      message: 'ValidationSucceeded=False, SubnetsReady=False'
+    inputPath: testdata/degraded.yaml
+  - healthStatus:
+      status: Progressing
+      message: 'Waiting for NodeClass to be ready'
+    inputPath: testdata/progressing.yaml
+  - healthStatus:
+      status: Progressing
+      message: 'Waiting for NodeClass to be ready'
+    inputPath: testdata/progressing_no_status.yaml

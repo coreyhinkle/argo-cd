@@ -1,0 +1,77 @@
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+  name: default
+  generation: 1
+spec:
+  role: KarpenterNodeRole-example
+  subnetSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: example
+  securityGroupSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: example
+status:
+  conditions:
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: SubnetsReady
+      status: "True"
+      type: SubnetsReady
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: SecurityGroupsReady
+      status: "True"
+      type: SecurityGroupsReady
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: PodSubnetsReady
+      status: "True"
+      type: PodSubnetsReady
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: PodSecurityGroupsReady
+      status: "True"
+      type: PodSecurityGroupsReady
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: InstanceProfileReady
+      status: "True"
+      type: InstanceProfileReady
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: CapacityReservationsReady
+      status: "True"
+      type: CapacityReservationsReady
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: PlacementGroupReady
+      status: "True"
+      type: PlacementGroupReady
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: ValidationSucceeded
+      status: "True"
+      type: ValidationSucceeded
+    - lastTransitionTime: "2026-01-01T00:00:30Z"
+      message: ""
+      observedGeneration: 1
+      reason: Ready
+      status: "True"
+      type: Ready
+  instanceProfile: eks-us-west-2-example-1234567890
+  securityGroups:
+    - id: sg-0123456789abcdef0
+      name: example-node
+  subnets:
+    - id: subnet-0123456789abcdef0
+      zone: us-west-2a
+      zoneID: usw2-az1
